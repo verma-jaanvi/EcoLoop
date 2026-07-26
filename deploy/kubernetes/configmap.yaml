@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ai-bms-config
+  namespace: ai-bms
+data:
+  APP_ENV: "production"
+  APP_DEBUG: "false"
+  LOG_LEVEL: "INFO"
+  POSTGRES_DB: "bms_db"
+  POSTGRES_USER: "bms_user"
+  POSTGRES_HOST: "postgres"
+  POSTGRES_PORT: "5432"
+  REDIS_URL: "redis://redis:6379/0"
+  MINIO_ENDPOINT: "http://minio:9000"
+  MODEL_NAME: "meta-llama/Llama-2-7b-chat-hf"

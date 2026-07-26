@@ -1,0 +1,18 @@
+model:
+  name: Qwen/Qwen2.5-72B-Instruct-AWQ
+  quantization: awq
+  max_model_len: 8192
+  dtype: auto
+
+serving:
+  host: 0.0.0.0
+  port: 8002
+  tensor_parallel_size: 1
+  gpu_memory_utilization: 0.90
+  max_num_seqs: 256
+  enable_prefix_caching: true
+
+generation_defaults:
+  temperature: 0.7
+  max_tokens: 1024
+  top_p: 0.95

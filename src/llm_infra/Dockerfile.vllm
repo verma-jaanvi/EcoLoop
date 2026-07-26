@@ -1,0 +1,10 @@
+FROM vllm/vllm-openai:latest
+
+ENV MODEL_NAME='Qwen/Qwen2.5-72B-Instruct-AWQ'
+ENV MAX_MODEL_LEN=8192
+ENV TENSOR_PARALLEL_SIZE=1
+ENV GPU_MEMORY_UTILIZATION=0.90
+
+EXPOSE 8002
+
+ENTRYPOINT ["python", "-m", "vllm.entrypoints.openai.api_server", "--model", "${MODEL_NAME}", "--max-model-len", "${MAX_MODEL_LEN}", "--tensor-parallel-size", "${TENSOR_PARALLEL_SIZE}", "--gpu-memory-utilization", "${GPU_MEMORY_UTILIZATION}", "--host", "0.0.0.0", "--port", "8002"]

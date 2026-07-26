@@ -1,0 +1,26 @@
+name: CD Edge Deployment
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Log in to Registry
+        env:
+          REGISTRY: ghcr.io
+          USERNAME: ${{ github.actor }}
+          PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$PASSWORD" | docker login $REGISTRY -u "$USERNAME" --password-stdin
+        
+      - name: Build and Push Docker images
+        env:
+          REGISTRY: ghcr.io
+        run: |
+          docker compose build
+          # Push logic will be implemented here

@@ -1,0 +1,56 @@
+from __future__ import annotations
+
+from enum import Enum
+
+class SensorType(Enum):
+    TEMPERATURE = "TEMPERATURE"
+    HUMIDITY = "HUMIDITY"
+    CO2 = "CO2"
+    OCCUPANCY = "OCCUPANCY"
+    POWER = "POWER"
+    AIR_VELOCITY = "AIR_VELOCITY"
+    DAMPER_POSITION = "DAMPER_POSITION"
+
+class ActuatorType(Enum):
+    VAV_DAMPER = "VAV_DAMPER"
+    CHILLER = "CHILLER"
+    AHU = "AHU"
+    BOILER = "BOILER"
+    FAN = "FAN"
+    VALVE = "VALVE"
+
+class CommandOrigin(Enum):
+    AUTONOMOUS = "AUTONOMOUS"
+    MANUAL_OVERRIDE = "MANUAL_OVERRIDE"
+    PID_FALLBACK = "PID_FALLBACK"
+    EMERGENCY = "EMERGENCY"
+
+class CommandStatus(Enum):
+    PROPOSED = "PROPOSED"
+    APPROVED = "APPROVED"
+    DISPATCHED = "DISPATCHED"
+    CONFIRMED = "CONFIRMED"
+    REJECTED = "REJECTED"
+    FAILED = "FAILED"
+
+class CyclePhase(Enum):
+    SENSE = "SENSE"
+    MODEL = "MODEL"
+    REASON = "REASON"
+    GUARD = "GUARD"
+    ACT = "ACT"
+    COMPLETE = "COMPLETE"
+    FAILED = "FAILED"
+
+class SafetyVerdict(Enum):
+    APPROVED = "APPROVED"
+    REJECTED_COMFORT = "REJECTED_COMFORT"
+    REJECTED_EQUIPMENT = "REJECTED_EQUIPMENT"
+    REJECTED_RAMP_RATE = "REJECTED_RAMP_RATE"
+    REQUIRES_HUMAN = "REQUIRES_HUMAN"
+
+class DeviceHealth(Enum):
+    HEALTHY = "HEALTHY"
+    DEGRADED = "DEGRADED"
+    OFFLINE = "OFFLINE"
+    FAULT = "FAULT"

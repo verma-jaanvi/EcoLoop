@@ -1,0 +1,5 @@
+apiVersion: v2
+name: ai-bms-platform
+description: A Helm chart for AI Building Management Platform
+version: 0.1.0
+appVersion: "1.0.0"
