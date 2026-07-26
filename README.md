@@ -228,6 +228,3 @@ docker-compose up -d --build
 
 ---
 
-## License
-
-Proprietary — Honeywell Building Technologies
